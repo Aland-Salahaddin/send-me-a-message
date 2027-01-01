@@ -1,7 +1,16 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
-import { Mail, User, Clock, ChevronRight } from 'lucide-react';
+import {
+    Mail,
+    User,
+    Clock,
+    ChevronRight,
+    Lightbulb,
+    HelpCircle,
+    Lock,
+    Heart,
+} from 'lucide-react';
 import {
     Button,
     Input,
@@ -179,22 +188,58 @@ export default function LetterBox() {
                             <label className="text-sm font-medium text-[#A8A8A8]">
                                 Mood / Tag
                             </label>
-                            <div className="flex gap-2">
-                                {TAGS.map((tag) => (
-                                    <button
-                                        key={tag}
-                                        type="button"
-                                        onClick={() => handleTagChange(tag)}
-                                        className={cn(
-                                            'px-3 py-2 rounded-md text-xs font-medium transition-colors border',
-                                            formData.tag === tag
-                                                ? 'bg-[#262626] border-[#E8E8E8] text-[#E8E8E8]'
-                                                : 'border-[#262626] text-[#8A8A8A] hover:border-[#6B6B6B]',
-                                        )}
-                                    >
-                                        {tag}
-                                    </button>
-                                ))}
+                            <div className="grid grid-cols-2 gap-3">
+                                {TAGS.map((tag) => {
+                                    const tagConfig: Record<
+                                        MessageTag,
+                                        { icon: React.ElementType; color: string; bg: string }
+                                    > = {
+                                        General: {
+                                            icon: Mail,
+                                            color: '#8A8A8A',
+                                            bg: '#1A1A1A',
+                                        },
+                                        Advice: {
+                                            icon: Lightbulb,
+                                            color: '#4CAF50',
+                                            bg: '#1B312A',
+                                        },
+                                        Question: {
+                                            icon: HelpCircle,
+                                            color: '#2196F3',
+                                            bg: '#1A2B4A',
+                                        },
+                                        Confession: {
+                                            icon: Lock,
+                                            color: '#9C27B0',
+                                            bg: '#2A1A3A',
+                                        },
+                                        Appreciation: {
+                                            icon: Heart,
+                                            color: '#FF9800',
+                                            bg: '#3A221A',
+                                        },
+                                    };
+                                    const cfg = tagConfig[tag];
+                                    const Icon = cfg.icon;
+                                    const isSelected = formData.tag === tag;
+                                    return (
+                                        <button
+                                            key={tag}
+                                            type="button"
+                                            onClick={() => handleTagChange(tag)}
+                                            className={cn(
+                                                'flex flex-col items-center justify-center gap-2 p-3 rounded-xl border transition-all duration-200',
+                                                isSelected
+                                                    ? `border-[${cfg.color}] bg-[${cfg.bg}] text-[${cfg.color}] shadow-[0_0_12px_rgba(0,0,0,0.3)]`
+                                                    : 'border-[#262626] text-[#6B6B6B] hover:border-[#4A4A4A] hover:text-[#E8E8E8] hover:bg-[#1A1A1A]',
+                                            )}
+                                        >
+                                            <Icon className="h-5 w-5" />
+                                            <span className="text-xs font-medium">{tag}</span>
+                                        </button>
+                                    );
+                                })}
                             </div>
                             <input
                                 type="hidden"
