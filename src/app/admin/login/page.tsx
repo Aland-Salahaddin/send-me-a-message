@@ -11,7 +11,6 @@ import {
     CardDescription,
 } from '@/components/ui';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { sanitizeSenderName } from '@/lib/sanitize';
 
@@ -20,7 +19,6 @@ export default function AdminLogin() {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const { toast } = useToast();
-    const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -39,8 +37,7 @@ export default function AdminLogin() {
                 return;
             }
             toast({ description: 'Welcome back.' });
-            router.push('/admin');
-            router.refresh();
+            window.location.href = '/admin';
         } catch {
             toast({ description: 'Something went wrong. Try again.' });
         } finally {
