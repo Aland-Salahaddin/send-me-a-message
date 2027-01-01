@@ -176,7 +176,7 @@ export default function LetterBox() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-[#A8A8A8]">
-                                From (optional)
+                                From
                             </label>
                             <Input
                                 placeholder="e.g. Anonymous"
