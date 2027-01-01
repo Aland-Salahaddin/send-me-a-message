@@ -40,8 +40,8 @@ export async function middleware(request: NextRequest) {
 
     const isAdminRoute = request.nextUrl.pathname.startsWith('/admin');
 
-    // Redirect unauthenticated users away from admin pages
-    if (isAdminRoute && !user) {
+    // Redirect unauthenticated users away from admin pages (except the login page itself)
+    if (isAdminRoute && !user && request.nextUrl.pathname !== '/admin/login') {
         return NextResponse.redirect(new URL('/admin/login', request.url));
     }
 
